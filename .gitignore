@@ -1,0 +1,25 @@
+# Build output
+bin/
+obj/
+publish/
+
+# VS / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Temp probe / sample caches
+samples/
+probe*
+
+# Archives
+*.zip
+*.7z

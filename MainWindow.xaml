@@ -1,0 +1,50 @@
+<Window x:Class="Abo.IconCacheTool.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="图标缓存查看器" Height="720" Width="1180"
+        WindowStartupLocation="CenterScreen" FontFamily="Microsoft YaHei UI" FontSize="13">
+    <DockPanel Margin="12">
+        <Border DockPanel.Dock="Top" Padding="0,0,0,10">
+            <WrapPanel Orientation="Horizontal" ItemHeight="32">
+                <Button x:Name="BrowseButton" Content="选择缓存目录…" Click="OnBrowseClick" MinWidth="120" Margin="0,0,8,0"/>
+                <Button x:Name="AddFilesButton" Content="添加 db 文件…" Click="OnAddFilesClick" MinWidth="110" Margin="0,0,8,0"/>
+                <Button x:Name="RefreshButton" Content="重新加载" Click="OnRefreshClick" MinWidth="90" Margin="0,0,8,0"/>
+                <TextBlock Text="尺寸：" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                <ComboBox x:Name="SizeFilter" MinWidth="110" VerticalAlignment="Center" Margin="0,0,16,0" SelectionChanged="OnSizeFilterChanged"/>
+                <CheckBox x:Name="SelectAllCheck" Content="全选" VerticalContentAlignment="Center" Margin="0,0,16,0" Checked="OnSelectAllChanged" Unchecked="OnSelectAllChanged"/>
+                <RadioButton x:Name="FormatPng" Content="导出 PNG" IsChecked="True" VerticalContentAlignment="Center" Margin="0,0,12,0"/>
+                <RadioButton x:Name="FormatIco" Content="导出 ICO" VerticalContentAlignment="Center" Margin="0,0,16,0"/>
+                <Button x:Name="ExportSelectedButton" Content="导出选中" Click="OnExportSelectedClick" MinWidth="100" Margin="0,0,8,0"/>
+                <Button x:Name="ExportAllButton" Content="导出全部" Click="OnExportAllClick" MinWidth="100"/>
+            </WrapPanel>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom" Padding="0,10,0,0" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0">
+            <DockPanel>
+                <TextBlock x:Name="StatusText" Text="尚未加载" VerticalAlignment="Center"/>
+                <TextBlock x:Name="CountText" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl x:Name="Gallery">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" ItemWidth="132" ItemHeight="150"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="6" Padding="8" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="6" Background="#FAFAFA">
+                            <StackPanel>
+                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                                <Image Source="{Binding Thumbnail}" Width="{Binding DisplayWidth}" Height="{Binding DisplayHeight}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,0,6"/>
+                                <TextBlock Text="{Binding DisplayText}" TextTrimming="CharacterEllipsis" TextAlignment="Center" FontSize="11" Foreground="#374151"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
